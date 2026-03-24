@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import * as api from './api';
 import TopBar from './components/TopBar';
 import KanbanBoard from './components/KanbanBoard';
+import DetailPanel from './components/DetailPanel';
 
 const STATUSES = ['backlog', 'planning', 'doing', 'done'];
 
@@ -18,7 +19,6 @@ export default function App() {
   }, []);
 
   async function handleReorder(items) {
-    // Optimistic update
     setTasks(prev => {
       const updated = [...prev];
       for (const { id, status, order } of items) {
@@ -40,6 +40,18 @@ export default function App() {
     setTasks(prev => [...prev, task]);
   }
 
+  async function handleUpdateTask(id, updates) {
+    const updated = await api.updateTask(id, updates);
+    setTasks(prev => prev.map(t => t.id === id ? updated : t));
+    setSelectedTask(updated);
+  }
+
+  async function handleDeleteTask(id) {
+    await api.deleteTask(id);
+    setTasks(prev => prev.filter(t => t.id !== id));
+    setSelectedTask(null);
+  }
+
   return (
     <div className="app">
       <TopBar
@@ -59,6 +71,15 @@ export default function App() {
         )}
         {view === 'list' && <p>List view (coming next)</p>}
       </main>
+      {selectedTask && (
+        <DetailPanel
+          task={selectedTask}
+          categories={categories}
+          onUpdate={handleUpdateTask}
+          onDelete={handleDeleteTask}
+          onClose={() => setSelectedTask(null)}
+        />
+      )}
     </div>
   );
 }
