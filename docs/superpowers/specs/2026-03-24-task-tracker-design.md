@@ -10,7 +10,7 @@ A web-based task tracking app (PWA) with Kanban and list views, multiple task st
 - **Task states:** Backlog, Planning, Doing, Done
 - **Categories:** Simple named tags, assignable to tasks (many-to-many), editable via modal
 - **Drag-and-drop:** Reorder within columns and drag between columns on the Kanban board
-- **PWA:** Installable on desktop/mobile
+- **PWA:** Installable on desktop/mobile (installability only, no offline mode since the backend is local)
 - **Storage:** Local JSON file via Express backend
 - **Style:** Minimal/clean, lots of whitespace, subtle colors
 
@@ -33,7 +33,7 @@ A web-based task tracking app (PWA) with Kanban and list views, multiple task st
   "title": "string",
   "description": "string (optional)",
   "status": "backlog | planning | doing | done",
-  "categories": ["string (category names)"],
+  "categories": ["string (category IDs)"],
   "order": "number (position within column)",
   "createdAt": "string (ISO date)",
   "updatedAt": "string (ISO date)"
@@ -60,6 +60,10 @@ A web-based task tracking app (PWA) with Kanban and list views, multiple task st
 
 The `order` field determines position within a status column. When a card is dragged to a new position, affected cards get their `order` values recalculated.
 
+Tasks reference categories by ID, not name. This means renaming a category requires no task updates. The frontend resolves category IDs to names for display. Deleting a category removes its ID from all tasks.
+
+New tasks receive `order = max(existing orders in that column) + 1`, placing them at the bottom of their column.
+
 ## API Design
 
 ### Tasks
@@ -71,7 +75,7 @@ The `order` field determines position within a status column. When a card is dra
 | POST | `/api/tasks` | Create task (defaults to "backlog" status) |
 | PUT | `/api/tasks/:id` | Update task fields |
 | DELETE | `/api/tasks/:id` | Delete task |
-| PUT | `/api/tasks/reorder` | Bulk update status + order for drag-and-drop. Accepts array of `{id, status, order}` |
+| POST | `/api/tasks/reorder` | Bulk update status + order for drag-and-drop. Accepts array of `{id, status, order}`. Registered before `:id` routes to avoid conflict. |
 
 ### Categories
 
@@ -83,6 +87,14 @@ The `order` field determines position within a status column. When a card is dra
 | DELETE | `/api/categories/:id` | Delete category (removes from all tasks that reference it) |
 
 The `reorder` endpoint accepts the new ordering for all affected cards in one request to avoid race conditions.
+
+### Concurrency
+
+`store.js` keeps data in memory and serializes writes with a simple queue. Reads come from memory (fast), writes flush to `data.json` asynchronously. This prevents lost updates from rapid drag-and-drop operations.
+
+### Filtering
+
+Filtering is done client-side. The frontend fetches all tasks and categories on load, then filters locally. The API query params are optional convenience for future use but the primary path is client-side filtering. Users can filter by multiple statuses and categories simultaneously via multi-select dropdowns.
 
 ## Views & Navigation
 
