@@ -3,6 +3,7 @@ import * as api from './api';
 import TopBar from './components/TopBar';
 import KanbanBoard from './components/KanbanBoard';
 import DetailPanel from './components/DetailPanel';
+import ListView from './components/ListView';
 
 const STATUSES = ['backlog', 'planning', 'doing', 'done'];
 
@@ -69,7 +70,14 @@ export default function App() {
             onCardClick={setSelectedTask}
           />
         )}
-        {view === 'list' && <p>List view (coming next)</p>}
+        {view === 'list' && (
+          <ListView
+            tasks={tasks}
+            categories={categories}
+            onCardClick={setSelectedTask}
+            onUpdateTask={handleUpdateTask}
+          />
+        )}
       </main>
       {selectedTask && (
         <DetailPanel
