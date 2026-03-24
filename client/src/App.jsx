@@ -4,6 +4,7 @@ import TopBar from './components/TopBar';
 import KanbanBoard from './components/KanbanBoard';
 import DetailPanel from './components/DetailPanel';
 import ListView from './components/ListView';
+import CategoryModal from './components/CategoryModal';
 
 const STATUSES = ['backlog', 'planning', 'doing', 'done'];
 
@@ -53,6 +54,25 @@ export default function App() {
     setSelectedTask(null);
   }
 
+  async function handleCreateCategory(name) {
+    const cat = await api.createCategory({ name });
+    setCategories(prev => [...prev, cat]);
+  }
+
+  async function handleUpdateCategory(id, name) {
+    const updated = await api.updateCategory(id, { name });
+    setCategories(prev => prev.map(c => c.id === id ? updated : c));
+  }
+
+  async function handleDeleteCategory(id) {
+    await api.deleteCategory(id);
+    setCategories(prev => prev.filter(c => c.id !== id));
+    setTasks(prev => prev.map(t => ({
+      ...t,
+      categories: t.categories.filter(cid => cid !== id)
+    })));
+  }
+
   return (
     <div className="app">
       <TopBar
@@ -86,6 +106,15 @@ export default function App() {
           onUpdate={handleUpdateTask}
           onDelete={handleDeleteTask}
           onClose={() => setSelectedTask(null)}
+        />
+      )}
+      {showCategories && (
+        <CategoryModal
+          categories={categories}
+          onCreate={handleCreateCategory}
+          onUpdate={handleUpdateCategory}
+          onDelete={handleDeleteCategory}
+          onClose={() => setShowCategories(false)}
         />
       )}
     </div>
