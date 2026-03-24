@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import * as api from './api';
 import TopBar from './components/TopBar';
+import KanbanBoard from './components/KanbanBoard';
 
 const STATUSES = ['backlog', 'planning', 'doing', 'done'];
 
@@ -9,11 +10,35 @@ export default function App() {
   const [categories, setCategories] = useState([]);
   const [view, setView] = useState('kanban');
   const [showCategories, setShowCategories] = useState(false);
+  const [selectedTask, setSelectedTask] = useState(null);
 
   useEffect(() => {
     api.fetchTasks().then(setTasks).catch(console.error);
     api.fetchCategories().then(setCategories).catch(console.error);
   }, []);
+
+  async function handleReorder(items) {
+    // Optimistic update
+    setTasks(prev => {
+      const updated = [...prev];
+      for (const { id, status, order } of items) {
+        const task = updated.find(t => t.id === id);
+        if (task) {
+          task.status = status;
+          task.order = order;
+        }
+      }
+      return updated;
+    });
+    await api.reorderTasks(items);
+  }
+
+  async function handleAddTask(status) {
+    const title = prompt('Task title:');
+    if (!title || !title.trim()) return;
+    const task = await api.createTask({ title, status });
+    setTasks(prev => [...prev, task]);
+  }
 
   return (
     <div className="app">
@@ -23,7 +48,16 @@ export default function App() {
         onOpenCategories={() => setShowCategories(true)}
       />
       <main className="main">
-        <p>View: {view} | Tasks: {tasks.length}</p>
+        {view === 'kanban' && (
+          <KanbanBoard
+            tasks={tasks}
+            categories={categories}
+            onReorder={handleReorder}
+            onAddTask={handleAddTask}
+            onCardClick={setSelectedTask}
+          />
+        )}
+        {view === 'list' && <p>List view (coming next)</p>}
       </main>
     </div>
   );
