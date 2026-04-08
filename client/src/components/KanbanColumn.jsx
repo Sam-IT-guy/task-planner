@@ -34,7 +34,7 @@ export default function KanbanColumn({ status, tasks, categories, onAddTask, onC
   const taskIds = sorted.map(t => t.id);
 
   return (
-    <div className="kanban-column">
+    <div className="kanban-column" data-status={status}>
       <div className="kanban-column-header">
         <span className="kanban-column-title">{STATUS_LABELS[status]}</span>
         <span className="kanban-column-count">{tasks.length}</span>

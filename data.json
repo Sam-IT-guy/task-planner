@@ -1,4 +1,102 @@
 {
-  "tasks": [],
-  "categories": []
+  "users": [
+    {
+      "id": "7a6d596e-a682-4caa-af33-31cb99c71d86",
+      "name": "Me",
+      "initials": "ME",
+      "color": "#C45D3E"
+    }
+  ],
+  "plans": [
+    {
+      "id": "be8c1a97-07cc-4a0a-890b-c8315f027884",
+      "name": "General",
+      "description": "",
+      "color": "#3498DB",
+      "templateId": null,
+      "buckets": [
+        {
+          "id": "f8bc45d6-0046-4d5a-b1ce-1cf90356a756",
+          "name": "Backlog",
+          "order": 0
+        },
+        {
+          "id": "497c12f2-4908-4717-af51-3bc936bf206e",
+          "name": "Planning",
+          "order": 1
+        },
+        {
+          "id": "0591014d-12e4-4507-ac55-ac2368a57bb6",
+          "name": "In Progress",
+          "order": 2
+        },
+        {
+          "id": "6d3aa4e2-6459-402d-aa8f-9f5be42a9fdc",
+          "name": "Done",
+          "order": 3
+        }
+      ],
+      "pinned": false,
+      "createdBy": "7a6d596e-a682-4caa-af33-31cb99c71d86",
+      "createdAt": "2026-04-08T02:56:48.627Z",
+      "updatedAt": "2026-04-08T02:56:48.627Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "0dd289d2-a27d-4891-978a-c4298ddf097e",
+      "title": "HRMS",
+      "description": "To huibiasbvoeng",
+      "order": 0,
+      "createdAt": "2026-03-24T04:40:14.086Z",
+      "updatedAt": "2026-04-08T04:11:31.964Z",
+      "planId": "be8c1a97-07cc-4a0a-890b-c8315f027884",
+      "bucketId": "0591014d-12e4-4507-ac55-ac2368a57bb6",
+      "priority": null,
+      "dueDate": "2026-04-15",
+      "assignee": null,
+      "ownerId": "7a6d596e-a682-4caa-af33-31cb99c71d86",
+      "isPrivate": false,
+      "labels": [
+        "0a6b65af-ba70-4532-959d-acc592c9ea31"
+      ],
+      "subtasks": [],
+      "progress": "in_progress"
+    },
+    {
+      "id": "112f08be-d7af-48aa-8443-b03ccf5eab07",
+      "title": "Shopa_TT",
+      "description": "Idle Time Tracker app",
+      "planId": "be8c1a97-07cc-4a0a-890b-c8315f027884",
+      "bucketId": "497c12f2-4908-4717-af51-3bc936bf206e",
+      "order": 0,
+      "priority": "medium",
+      "dueDate": "2026-04-30",
+      "assignee": "7a6d596e-a682-4caa-af33-31cb99c71d86",
+      "ownerId": "7a6d596e-a682-4caa-af33-31cb99c71d86",
+      "isPrivate": false,
+      "labels": [],
+      "subtasks": [],
+      "progress": "in_progress",
+      "createdAt": "2026-04-08T04:08:04.455Z",
+      "updatedAt": "2026-04-08T04:37:18.472Z"
+    }
+  ],
+  "labels": [
+    {
+      "id": "c4f48db2-8596-40f1-831c-307c6b4d01a7",
+      "name": "Bug",
+      "color": "#E74C3C"
+    },
+    {
+      "id": "0a6b65af-ba70-4532-959d-acc592c9ea31",
+      "name": "HR",
+      "color": "#E67E22"
+    }
+  ],
+  "settings": {
+    "currentUserId": "7a6d596e-a682-4caa-af33-31cb99c71d86",
+    "pinnedPlanIds": [],
+    "sidebarCollapsed": false
+  }
 }

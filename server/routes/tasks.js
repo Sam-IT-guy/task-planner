@@ -15,8 +15,14 @@ router.post('/reorder', (req, res) => {
   res.json({ ok: true });
 });
 
+// GET /api/tasks with optional filters
 router.get('/', (req, res) => {
-  res.json(getTasks());
+  let tasks = getTasks();
+  const { planId, progress, isPrivate } = req.query;
+  if (planId) tasks = tasks.filter(t => t.planId === planId);
+  if (progress) tasks = tasks.filter(t => t.progress === progress);
+  if (isPrivate !== undefined) tasks = tasks.filter(t => t.isPrivate === (isPrivate === 'true'));
+  res.json(tasks);
 });
 
 router.get('/:id', (req, res) => {
@@ -26,18 +32,45 @@ router.get('/:id', (req, res) => {
 });
 
 router.post('/', (req, res) => {
-  const { title, description = '', status = 'backlog', categories = [] } = req.body;
+  const {
+    title,
+    description = '',
+    planId,
+    bucketId,
+    priority = null,
+    dueDate = null,
+    assignee = null,
+    ownerId = null,
+    isPrivate = false,
+    labels = [],
+    subtasks = [],
+    progress = 'not_started',
+  } = req.body;
+
   if (!title || !title.trim()) return res.status(400).json({ error: 'Title is required' });
+
   const now = new Date().toISOString();
   const task = {
     id: uuidv4(),
     title: title.trim(),
     description,
-    status,
-    categories,
-    order: getNextOrder(status),
+    planId: planId || null,
+    bucketId: bucketId || null,
+    order: bucketId ? getNextOrder(bucketId) : 0,
+    priority,
+    dueDate,
+    assignee,
+    ownerId,
+    isPrivate,
+    labels,
+    subtasks: subtasks.map(st => ({
+      id: uuidv4(),
+      title: st.title,
+      completed: st.completed || false,
+    })),
+    progress,
     createdAt: now,
-    updatedAt: now
+    updatedAt: now,
   };
   res.status(201).json(createTask(task));
 });
@@ -52,6 +85,51 @@ router.delete('/:id', (req, res) => {
   const deleted = deleteTask(req.params.id);
   if (!deleted) return res.status(404).json({ error: 'Task not found' });
   res.json({ ok: true });
+});
+
+// Subtask routes
+router.post('/:id/subtasks', (req, res) => {
+  const task = getTask(req.params.id);
+  if (!task) return res.status(404).json({ error: 'Task not found' });
+
+  const { title } = req.body;
+  if (!title || !title.trim()) return res.status(400).json({ error: 'Title is required' });
+
+  const subtask = { id: uuidv4(), title: title.trim(), completed: false };
+  const subtasks = [...(task.subtasks || []), subtask];
+  const updated = updateTask(req.params.id, { subtasks });
+  res.status(201).json(updated);
+});
+
+router.put('/:id/subtasks/:subtaskId', (req, res) => {
+  const task = getTask(req.params.id);
+  if (!task) return res.status(404).json({ error: 'Task not found' });
+
+  const subtasks = (task.subtasks || []).map(st => {
+    if (st.id === req.params.subtaskId) {
+      return { ...st, ...req.body };
+    }
+    return st;
+  });
+
+  const found = (task.subtasks || []).some(st => st.id === req.params.subtaskId);
+  if (!found) return res.status(404).json({ error: 'Subtask not found' });
+
+  const updated = updateTask(req.params.id, { subtasks });
+  res.json(updated);
+});
+
+router.delete('/:id/subtasks/:subtaskId', (req, res) => {
+  const task = getTask(req.params.id);
+  if (!task) return res.status(404).json({ error: 'Task not found' });
+
+  const subtasks = (task.subtasks || []).filter(st => st.id !== req.params.subtaskId);
+  if (subtasks.length === (task.subtasks || []).length) {
+    return res.status(404).json({ error: 'Subtask not found' });
+  }
+
+  const updated = updateTask(req.params.id, { subtasks });
+  res.json(updated);
 });
 
 export default router;
