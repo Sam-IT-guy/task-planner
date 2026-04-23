@@ -51,7 +51,7 @@ const EnhancedTaskCard = forwardRef(function EnhancedTaskCard({
           </span>
         )}
 
-        <DueDateBadge dueDate={task.dueDate} />
+        <DueDateBadge startDate={task.startDate} dueDate={task.dueDate} />
         <PriorityBadge priority={task.priority} />
 
         {totalSubs > 0 && (

@@ -25,6 +25,7 @@ export default function DetailPanel({
   const [title, setTitle] = useState(task.title);
   const [description, setDescription] = useState(task.description || '');
   const [priority, setPriority] = useState(task.priority || '');
+  const [startDate, setStartDate] = useState(task.startDate || '');
   const [dueDate, setDueDate] = useState(task.dueDate || '');
   const [progress, setProgress] = useState(task.progress || 'not_started');
   const [assignee, setAssignee] = useState(task.assignee || '');
@@ -37,6 +38,7 @@ export default function DetailPanel({
     setTitle(task.title);
     setDescription(task.description || '');
     setPriority(task.priority || '');
+    setStartDate(task.startDate || '');
     setDueDate(task.dueDate || '');
     setProgress(task.progress || 'not_started');
     setAssignee(task.assignee || '');
@@ -54,6 +56,7 @@ export default function DetailPanel({
       title,
       description,
       priority: priority || null,
+      startDate: startDate || null,
       dueDate: dueDate || null,
       progress,
       assignee: assignee || null,
@@ -86,6 +89,7 @@ export default function DetailPanel({
     title !== task.title ||
     description !== (task.description || '') ||
     (priority || null) !== (task.priority || null) ||
+    (startDate || null) !== (task.startDate || null) ||
     (dueDate || null) !== (task.dueDate || null) ||
     progress !== (task.progress || 'not_started') ||
     (assignee || null) !== (task.assignee || null) ||
@@ -148,6 +152,15 @@ export default function DetailPanel({
 
           <div className="detail-row">
             <div className="detail-field">
+              <label className="detail-label">Start Date</label>
+              <input
+                type="date"
+                className="detail-input"
+                value={startDate}
+                onChange={e => setStartDate(e.target.value)}
+              />
+            </div>
+            <div className="detail-field">
               <label className="detail-label">Due Date</label>
               <input
                 type="date"
@@ -156,6 +169,9 @@ export default function DetailPanel({
                 onChange={e => setDueDate(e.target.value)}
               />
             </div>
+          </div>
+
+          <div className="detail-row">
             <div className="detail-field">
               <label className="detail-label">Assignee</label>
               <select className="detail-select" value={assignee} onChange={e => setAssignee(e.target.value)}>

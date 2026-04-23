@@ -36,7 +36,9 @@ export default function GanttView({ tasks, plans, onCardClick }) {
 
     // Filter to tasks that have a due date or we'll give them a default
     const items = tasks.map(t => {
-      const start = t.createdAt ? new Date(t.createdAt) : today;
+      const start = t.startDate
+        ? new Date(t.startDate)
+        : t.createdAt ? new Date(t.createdAt) : today;
       start.setHours(0, 0, 0, 0);
       let end;
       if (t.dueDate) {

@@ -40,6 +40,39 @@
       "createdBy": "7a6d596e-a682-4caa-af33-31cb99c71d86",
       "createdAt": "2026-04-08T02:56:48.627Z",
       "updatedAt": "2026-04-08T02:56:48.627Z"
+    },
+    {
+      "id": "cd53a941-db7e-4020-a0ec-513a8a9d7e80",
+      "name": "LGE Store Allocation",
+      "description": "Kickoff: 2026-04-10 | Deployed: 2026-04-17 (Completed)",
+      "color": "#2ECC71",
+      "templateId": null,
+      "buckets": [
+        {
+          "id": "56704212-3a1e-4f43-8844-1d0f25e76304",
+          "name": "Backlog",
+          "order": 0
+        },
+        {
+          "id": "cc4e1426-6edd-4985-a5c6-e83955e3de2c",
+          "name": "Planning",
+          "order": 1
+        },
+        {
+          "id": "26aa64d6-480e-48a3-b662-7fe38656afd3",
+          "name": "In Progress",
+          "order": 2
+        },
+        {
+          "id": "8a248774-9d94-4756-938b-45f0f51803e4",
+          "name": "Done",
+          "order": 3
+        }
+      ],
+      "pinned": false,
+      "createdBy": "7a6d596e-a682-4caa-af33-31cb99c71d86",
+      "createdAt": "2026-04-23T23:37:29.212Z",
+      "updatedAt": "2026-04-23T23:37:29.212Z"
     }
   ],
   "tasks": [
@@ -80,6 +113,25 @@
       "progress": "in_progress",
       "createdAt": "2026-04-08T04:08:04.455Z",
       "updatedAt": "2026-04-08T04:37:18.472Z"
+    },
+    {
+      "id": "65b3d078-1e5a-454f-927d-c5e70993d1c1",
+      "title": "LGE Store Allocation",
+      "description": "Kicked off 2026-04-10, deployed 2026-04-17.",
+      "planId": "cd53a941-db7e-4020-a0ec-513a8a9d7e80",
+      "bucketId": "8a248774-9d94-4756-938b-45f0f51803e4",
+      "order": 0,
+      "priority": null,
+      "dueDate": "2026-04-17",
+      "assignee": null,
+      "ownerId": "7a6d596e-a682-4caa-af33-31cb99c71d86",
+      "isPrivate": false,
+      "labels": [],
+      "subtasks": [],
+      "progress": "completed",
+      "createdAt": "2026-04-23T23:39:31.171Z",
+      "updatedAt": "2026-04-23T23:41:28.110Z",
+      "startDate": "2026-04-10"
     }
   ],
   "labels": [

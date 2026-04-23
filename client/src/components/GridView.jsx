@@ -105,7 +105,7 @@ export default function GridView({
                     )}
                   </td>
                 )}
-                <td><DueDateBadge dueDate={task.dueDate} /></td>
+                <td><DueDateBadge startDate={task.startDate} dueDate={task.dueDate} /></td>
                 <td><PriorityBadge priority={task.priority} showLabel /></td>
                 <td onClick={e => e.stopPropagation()}>
                   <select
